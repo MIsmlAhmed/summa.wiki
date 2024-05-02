@@ -69,19 +69,25 @@ INCLUDES = -I$(NCAR_INC_NETCDF) -I$(NCAR_INC_OPENBLAS)
 LIBRARIES = -L$(NCAR_LDFLAGS_NETCDF) -lnetcdff -L$(NCAR_LDFLAGS_OPENBLAS) $(NCAR_LIBS_OPENBLAS)
 ```
 
-### MacOS Mojave with homebrew
+### MacOS Sonoma with homebrew
 ```
-Machine/operating system: MacOS Mojave (10.14.6) with homebrew (https://brew.sh/)
-Fortran compiler: gfortran: gcc version 9.2.0 (Homebrew GCC 9.2.0) 
-Comments: The following brew installed packages are used: gcc, netcdf, lapack
-Date: 2019/08/28
+Machine: Apple silicon M3 Pro chip
+Operating system: MacOS Sonoma (14.4.1) with homebrew (https://brew.sh/)
+Fortran compiler: GNU Fortran (Homebrew GCC 13.2.0) 13.2.0
+GCC compiler: Apple clang version 15.0.0 (clang-1500.3.9.4)
+Comments: The following brew-installed packages are used: gcc, netcdf, netcdf-fortran, nco, cdo, ncview, lapack. 
+The following command can be used to install the packages: `brew install gcc netcdf netcdf-fortran nco cdo ncview lapack`
 
 Entries in Part 0 of Makefile:
+Note: change `x.x.x` with the exact version number in both the `INCLUDE` and `LIBRARIES` variables. 
+This can be done by using `ls /opt/homebrew/Cellar/netcdf-fortran/` and then using `tab` button to find the current version installed on your machine. 
+Do the same for `lapack`. Currently, the most up-to-date `netcdf-fortran` version is `4.6.1` and lapack is `3.12.0`.
 ------------------------------
+
 FC = gfortran
 FC_EXE = gfortran
-INCLUDES = -I/usr/local/Cellar/netcdf/4.6.3_1/include -I/usr/local/Cellar/lapack/3.8.0_2/include
-LIBRARIES = -L/usr/local/Cellar/netcdf/4.6.3_1/lib -lnetcdff -L/usr/local/Cellar/lapack/3.8.0_2/lib -lblas -llapack
+INCLUDES = -I/opt/homebrew/Cellar/netcdf-fortran/x.x.x/include -I/opt/homebrew/Cellar/lapack/x.x.x/include
+LIBRARIES = -L/opt/homebrew/Cellar/netcdf-fortran/x.x.x/lib -lnetcdff -L/opt/homebrew/Cellar/lapack/x.x.x/lib -lblas -llapack
 ```
 
 ### Hydro-C1 (NCAR RAL) with gfortran
